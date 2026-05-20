@@ -1,0 +1,61 @@
+<svg width="600" height="700" viewBox="0 0 600 700" xmlns="http://www.w3.org/2000/svg">
+  <title>Minimal Task Planner Illustration</title>
+  <desc>Abstract floating task cards in a dark-themed productivity visualization.</desc>
+  <style>
+    .bg { fill: #010102; }
+    .grid { stroke: #1a1b1e; stroke-width: 1; }
+    .card { fill: #0f1011; stroke: #5e6ad2; stroke-width: 1.5; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5)); }
+    .progress-bg { fill: #1a1b1e; rx: 3; }
+    .progress-fill { fill: url(#grad-lavender); rx: 3; }
+    .icon-check { fill: none; stroke: #27a644; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .icon-amber { fill: #ffb100; }
+    .perspective { transform: matrix(1, -0.15, 0, 1, 0, 0); }
+  </style>
+  <defs>
+    <linearGradient id="grad-lavender" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5e6ad2" />
+      <stop offset="100%" stop-color="#a3acf9" />
+    </linearGradient>
+    <pattern id="grid-pattern" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M 60 0 L 0 0 0 60" fill="none" class="grid" />
+    </pattern>
+  </defs>
+
+  <!-- Background Layer -->
+  <rect width="600" height="700" class="bg" />
+  <rect width="600" height="700" fill="url(#grid-pattern)" />
+
+  <!-- Floating Cards Group -->
+  <g class="perspective">
+    <!-- Card 1 (Bottom Left) -->
+    <g transform="translate(100, 480)">
+      <rect width="220" height="130" rx="12" class="card" />
+      <rect x="25" y="85" width="170" height="8" class="progress-bg" />
+      <rect x="25" y="85" width="140" height="8" class="progress-fill" />
+      <circle cx="40" cy="35" r="10" fill="#27a644" fill-opacity="0.2" />
+      <path d="M 35 35 L 38 38 L 45 31" class="icon-check" />
+    </g>
+
+    <!-- Card 2 (Center) -->
+    <g transform="translate(190, 280)">
+      <rect width="240" height="150" rx="12" class="card" />
+      <rect x="30" y="100" width="180" height="10" class="progress-bg" />
+      <rect x="30" y="100" width="110" height="10" class="progress-fill" />
+      <!-- Flame Icon -->
+      <path d="M 45 60 C 45 60 55 50 55 40 C 55 32 50 25 45 32 C 40 25 35 32 35 40 C 35 50 45 60 45 60 Z" class="icon-amber" />
+    </g>
+
+    <!-- Card 3 (Top Right) -->
+    <g transform="translate(280, 100)">
+      <rect width="200" height="120" rx="12" class="card" />
+      <rect x="25" y="80" width="150" height="6" class="progress-bg" />
+      <rect x="25" y="80" width="150" height="6" class="progress-fill" />
+      <!-- Star Icon -->
+      <polygon points="40,25 43,33 52,33 45,38 48,47 40,42 32,47 35,38 28,33 37,33" class="icon-amber" />
+    </g>
+  </g>
+
+  <!-- Accent Decorative Elements -->
+  <circle cx="500" cy="550" r="40" fill="#5e6ad2" fill-opacity="0.05" />
+  <circle cx="100" cy="150" r="60" fill="#5e6ad2" fill-opacity="0.03" />
+</svg>

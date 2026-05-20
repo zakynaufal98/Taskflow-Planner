@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__gemini-mcp__generate_image",
+      "mcp__gemini-mcp__generate_svg",
+      "Bash(npm run *)"
+    ]
+  }
+}

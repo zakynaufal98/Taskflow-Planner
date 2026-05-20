@@ -1,0 +1,73 @@
+<svg width="1200" height="750" viewBox="0 0 1200 750" xmlns="http://www.w3.org/2000/svg">
+  <title>Task Planner Dashboard</title>
+  <desc>A minimal, dark-themed productivity UI with sidebar, stat cards, bar chart, and task list.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .h1 { fill: #f7f8f8; font-size: 24px; font-weight: 600; }
+    .h2 { fill: #f7f8f8; font-size: 18px; font-weight: 600; }
+    .p1 { fill: #f7f8f8; font-size: 14px; }
+    .p2 { fill: #8a8f98; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .accent { fill: #5e6ad2; }
+    .border { stroke: #23252a; stroke-width: 1; fill: none; }
+  </style>
+
+  <!-- Background -->
+  <rect width="1200" height="750" fill="#010102" />
+
+  <!-- Sidebar -->
+  <g id="sidebar">
+    <rect width="250" height="750" fill="#0f1011" />
+    <rect y="100" width="250" height="45" fill="#5e6ad2" fill-opacity="0.1" />
+    <rect y="100" width="4" height="45" fill="#5e6ad2" />
+    <text x="30" y="50" class="h2">PLANNER</text>
+    <text x="30" y="128" class="p1" style="fill:#5e6ad2; font-weight:600;">
+      <tspan x="30" dy="0">Dashboard</tspan>
+      <tspan x="30" dy="50" fill="#8a8f98">Daily Task</tspan>
+      <tspan x="30" dy="50" fill="#8a8f98">Weekly Task</tspan>
+      <tspan x="30" dy="50" fill="#8a8f98">Monthly Planner</tspan>
+      <tspan x="30" dy="50" fill="#8a8f98">Achievements</tspan>
+    </text>
+  </g>
+
+  <!-- Stat Cards -->
+  <g id="stats">
+    <rect x="280" y="30" width="205" height="100" rx="8" fill="#0f1011" />
+    <rect x="510" y="30" width="205" height="100" rx="8" fill="#0f1011" />
+    <rect x="740" y="30" width="205" height="100" rx="8" fill="#0f1011" />
+    <rect x="970" y="30" width="200" height="100" rx="8" fill="#0f1011" />
+    
+    <text x="305" y="75" class="h1">24</text>
+    <text x="305" y="100" class="p2">Tasks</text>
+    <text x="535" y="75" class="h1">18</text>
+    <text x="535" y="100" class="p2">Done</text>
+    <text x="765" y="75" class="h1">7</text>
+    <text x="765" y="100" class="p2">Streak</text>
+    <text x="995" y="75" class="h1">Level 5</text>
+    <text x="995" y="100" class="p2">Progress</text>
+  </g>
+
+  <!-- Bar Chart -->
+  <g id="chart">
+    <text x="280" y="180" class="p2">Task Completion Productivity</text>
+    <path d="M300 400 V320 M360 400 V260 M420 400 V340 M480 400 V240 M540 400 V300" stroke="#5e6ad2" stroke-width="24" stroke-linecap="round" />
+    <path d="M600 400 V280 M660 400 V220 M720 400 V310 M780 400 V250 M840 400 V330" stroke="#5e6ad2" stroke-width="24" stroke-linecap="round" />
+    <line x1="280" y1="420" x2="1170" y2="420" stroke="#23252a" />
+  </g>
+
+  <!-- Task List -->
+  <g id="tasks">
+    <rect x="280" y="460" width="890" height="70" rx="6" fill="#0f1011" />
+    <rect x="280" y="550" width="890" height="70" rx="6" fill="#0f1011" />
+    <rect x="280" y="640" width="890" height="70" rx="6" fill="#0f1011" />
+    
+    <path d="M305 485 h18 v18 h-18 z M305 575 h18 v18 h-18 z M305 665 h18 v18 h-18 z" class="border" style="stroke:#5e6ad2" />
+    
+    <text x="345" y="500" class="p1">Complete Design System Audit</text>
+    <text x="345" y="590" class="p1">Weekly Marketing Sync</text>
+    <text x="345" y="680" class="p1">Review Pull Requests</text>
+
+    <!-- Progress Bars in tasks -->
+    <path d="M1000 500 h120 M1000 590 h120 M1000 680 h120" stroke="#23252a" stroke-width="6" stroke-linecap="round" />
+    <path d="M1000 500 h80 M1000 590 h40 M1000 680 h100" stroke="#5e6ad2" stroke-width="6" stroke-linecap="round" />
+  </g>
+</svg>
