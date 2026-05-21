@@ -4,6 +4,32 @@ import { calculateChecklistProgress } from '../utils/calculateProgress';
 import { getCurrentMonth, getCurrentYear, getWeekRange, isPastDue, toISODate } from '../utils/dateHelpers';
 import { PERSONAL_WORKSPACE_ID } from './workspaceService';
 
+const taskWriteFields = [
+  'title',
+  'description',
+  'task_type',
+  'start_date',
+  'due_date',
+  'target_month',
+  'target_year',
+  'priority',
+  'category',
+  'status',
+  'progress',
+  'progress_note',
+  'completed_at',
+  'points_awarded'
+];
+
+function pickTaskPayload(payload) {
+  return taskWriteFields.reduce((result, key) => {
+    if (Object.prototype.hasOwnProperty.call(payload, key)) {
+      result[key] = payload[key];
+    }
+    return result;
+  }, {});
+}
+
 export async function fetchTasks(userId, filters = {}) {
   let query = supabase.from('tasks').select('*, task_checklists(*)').order('due_date', { ascending: true });
   const legacyMode = Boolean(filters.__legacyMode);
@@ -99,7 +125,8 @@ export async function getTask(userId, taskId) {
 }
 
 export async function createTask(userId, payload) {
-  const { workspace_id, assignee_id, visibility, ...taskPayload } = payload;
+  const { workspace_id, assignee_id, visibility } = payload;
+  const taskPayload = pickTaskPayload(payload);
   const workspacePayload = workspace_id && workspace_id !== PERSONAL_WORKSPACE_ID
     ? {
         workspace_id,
@@ -118,7 +145,8 @@ export async function createTask(userId, payload) {
 }
 
 export async function updateTask(userId, taskId, payload) {
-  const { workspace_id, assignee_id, visibility, ...taskPayload } = payload;
+  const { workspace_id, assignee_id, visibility } = payload;
+  const taskPayload = pickTaskPayload(payload);
   const workspacePayload = Object.prototype.hasOwnProperty.call(payload, 'workspace_id')
     ? workspace_id && workspace_id !== PERSONAL_WORKSPACE_ID
       ? {
